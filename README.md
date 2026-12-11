@@ -310,3 +310,20 @@ Goal: host the game online so every player can join from anywhere during the liv
   - `PUBLIC_URL`, or Render's automatic `RENDER_EXTERNAL_URL`: used as the default join link (QR code, PIN slips, WhatsApp messages) instead of a LAN address.
 - Added `render.yaml` (Render Blueprint): Starter plan, Singapore region, exactly 1 instance, 1 GB disk at `/var/data`, `ALLOW_REMOTE_HOST=1`, generated `HOST_KEY`, **auto-deploy off** (a push during the event will not restart the game).
 - Added a test for the new options. `npm test`: 42/42 passing.
+
+### Step 3: Pushed the code to GitHub (2026-12-12)
+- Private repository: <https://github.com/kuefgeulew/royal-auction> (branch `main`).
+- `data/` (live game state, PINs) is git-ignored and never pushed.
+- Added `.gitattributes` so files keep Linux line endings on the server.
+
+### Step 4: Deploy on Render (host does this once)
+1. Sign in at <https://dashboard.render.com> with GitHub and allow Render access to the `royal-auction` repository.
+2. Click **New → Blueprint**, pick `kuefgeulew/royal-auction`, and click **Apply**. Render reads `render.yaml` and creates the `royal-auction` web service on the **Starter** plan with its disk. A card is needed: the Starter plan costs about $7/month, billed by the hour, so you can delete it after the event.
+3. Wait for the deploy to show **Live**. Your link looks like `https://royal-auction-xxxx.onrender.com`.
+4. Get the host key: service **Environment** tab → `HOST_KEY` → reveal and copy it. Keep it private.
+5. Open `https://<your-link>/host` on any device, paste the host key, and check that **Event setup → Join URL** shows your `onrender.com` link.
+
+### Rules for event day
+- **Never click "Deploy" or "Restart" while a game is running.** A restart voids the open round (state itself is saved on the disk). Auto-deploy is off on purpose.
+- Keep the service on a paid plan through the event. Free instances sleep after 15 minutes and lose their disk.
+- Run a rehearsal the night before (`npm run bots`, below).
