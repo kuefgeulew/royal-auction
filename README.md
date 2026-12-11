@@ -360,3 +360,7 @@ Goal: host the game online so every player can join from anywhere during the liv
 ### Step 8: Host guide for the event-day host (2026-12-12)
 - Added `HOST-GUIDE.md`: a short step-by-step for the person running the event. The host key is not in the file; send it separately.
 - WhatsApp is optional: the game runs fully without it.
+
+### Step 9: Host key rotated (2026-12-12)
+- New `HOST_KEY` set in Render and redeployed. The old key is now refused (401), the site is up (200), and the state is clean (game idle, empty roster, join link = onrender.com).
+- `server.js` now warns in the logs when `HOST_KEY` is shorter than 16 characters (such a key is ignored).
