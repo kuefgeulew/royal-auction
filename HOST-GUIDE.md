@@ -28,7 +28,7 @@
 
 **Do NOT**
 - Click **Reset the game** or **Reset everything** during the event.
-- Touch the Render account (no Deploy, Restart or settings changes).
+- Deploy, restart or change Render settings while a round is open.
 
 ## Making code changes with Claude (optional)
 1. Accept the GitHub invite to `kuefgeulew/royal-auction`.
