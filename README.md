@@ -364,3 +364,10 @@ Goal: host the game online so every player can join from anywhere during the liv
 ### Step 9: Host key rotated (2026-12-12)
 - New `HOST_KEY` set in Render and redeployed. The old key is now refused (401), the site is up (200), and the state is clean (game idle, empty roster, join link = onrender.com).
 - `server.js` now warns in the logs when `HOST_KEY` is shorter than 16 characters (such a key is ignored).
+
+### Step 10: 100-player live simulation at the player cap (2026-12-12)
+- 100 bots on the live server, 20 s rounds. Full game: 100 → 67 → 40 → 20 → 10 → 4 → 1, champion crowned.
+- 239 bids accepted. 1 bid rejected with `NO_OPEN_ROUND`: it arrived just after the round had closed early. This is expected behaviour, and a real phone just refreshes.
+- About 50–65 requests/s, p50 ≈ 72 ms, p95 ≈ 85–110 ms. One single 4.4 s spike happened before the game started; during play the worst was 335 ms.
+- Server reset afterwards (game idle, empty roster, 60 s rounds).
+- The live cap is `MAX_PLAYERS=100`. For a bigger event, raise it in Render → Environment and redeploy before importing the roster.
