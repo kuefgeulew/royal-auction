@@ -256,6 +256,7 @@ function openBrowser(url) {
 if (require.main === module) {
   const major = Number(process.versions.node.split('.')[0]);
   if (major < 18) { console.error(`Party Arena needs Node.js 18 or newer (this is ${process.version}). Install the LTS version from https://nodejs.org`); process.exit(1); }
+  if (process.env.HOST_KEY && process.env.HOST_KEY.length < 16) console.error('WARNING: HOST_KEY is shorter than 16 characters and is IGNORED. The previous host key stays active.');
   start({
     port: Number(process.env.PORT) || 8080,
     dataDir: process.env.DATA_DIR || path.join(__dirname, 'data'),
