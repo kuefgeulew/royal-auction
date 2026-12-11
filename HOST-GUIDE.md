@@ -29,3 +29,10 @@
 **Do NOT**
 - Click **Reset the game** or **Reset everything** during the event.
 - Touch the Render account (no Deploy, Restart or settings changes).
+
+## Making code changes with Claude (optional)
+1. Accept the GitHub invite to `kuefgeulew/royal-auction`.
+2. Install Node.js LTS and Git. Then:
+   `git clone https://github.com/kuefgeulew/royal-auction.git` → `cd royal-auction` → `npm test`
+3. Open the folder in Claude Code. It reads `CLAUDE.md` automatically (architecture, workflow, safety rules).
+4. Push to `main`, then deploy **only when no round is open**: run `curl -X POST "<deploy hook URL>"` (sent to you privately), or use Render → Manual Deploy.

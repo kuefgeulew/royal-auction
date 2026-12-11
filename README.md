@@ -371,3 +371,8 @@ Goal: host the game online so every player can join from anywhere during the liv
 - About 50–65 requests/s, p50 ≈ 72 ms, p95 ≈ 85–110 ms. One single 4.4 s spike happened before the game started; during play the worst was 335 ms.
 - Server reset afterwards (game idle, empty roster, 60 s rounds).
 - The live cap is `MAX_PLAYERS=100`. For a bigger event, raise it in Render → Environment and redeploy before importing the roster.
+
+### Step 11: Handover for a co-host who uses Claude (2026-12-12)
+- Added `CLAUDE.md` (architecture, env vars, safe change and deploy workflow, rollback, live-event rules), so the co-host's Claude Code has full context.
+- `HOST-GUIDE.md` now has a "Making code changes with Claude" section: clone, test, push, deploy via the Render deploy hook.
+- Access: GitHub collaborator invite, plus a Render deploy hook URL shared privately (no Render password sharing needed).
