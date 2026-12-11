@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Host — The Royal Auction</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap wide">
+    <header class="app-header">
+      <h1 id="title">The Royal Auction — Host</h1>
+      <p class="tagline">Host dashboard (this laptop only)</p>
+    </header>
+
+    <section id="keybox" class="card" hidden>
+      <h2>Host key needed</h2>
+      <p>Open this page on the host laptop itself (<b>http://localhost:8080/host</b>), or enter the host key printed in the server window.</p>
+      <label class="label" for="hostkey">Host key</label>
+      <input class="field" id="hostkey" autocomplete="off">
+      <button class="btn btn-primary btn-block" id="keybtn" type="button">Unlock</button>
+      <p class="error" id="keyerr" role="alert"></p>
+    </section>
+
+    <div id="dash" hidden>
+      <p class="conn" id="conn"></p>
+      <div id="restored"></div>
+      <div id="notice-alert"></div>
+
+      <div class="grid2">
+        <!-- GAME CONTROL -->
+        <section class="card" aria-labelledby="h-game" id="game-card">
+          <h2 id="h-game">Game control</h2>
+          <p class="lot" id="g-status"></p>
+          <div id="g-info"></div>
+          <div class="meter" id="g-meter" aria-hidden="true"><span id="g-fill"></span><i id="g-q"></i></div>
+          <p class="small" id="g-receipt"></p>
+          <div class="row">
+            <button class="btn btn-primary" id="g-start" type="button">Start game &amp; open Round 1</button>
+            <button class="btn btn-primary" id="g-open" type="button">Open next round</button>
+            <button class="btn btn-ghost" id="g-void" type="button">Void round (technical failure)</button>
+          </div>
+          <p class="hint">A round closes when everyone still in has bid or the timer ends. At least half of them (rounded up) must bid, otherwise the round is void and must be replayed — replays add time to the schedule.</p>
+          <div id="g-history"></div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="card" aria-labelledby="h-wa">
+          <h2 id="h-wa">📲 WhatsApp notifications</h2>
+          <p class="small" id="wa-summary"></p>
+          <p class="hint">Each game event below has a ready message. <b>Share in WhatsApp</b> opens WhatsApp with the text filled in — choose your group and press Send. You can edit the text first. Group messages never contain PINs, bids or balances.</p>
+          <div class="row">
+            <input class="field grow" id="grouplink" placeholder="Group invite link: https://chat.whatsapp.com/..." autocomplete="off" aria-label="WhatsApp group invite link">
+            <button class="btn btn-ghost btn-small" id="savegroup" type="button">Save</button>
+            <a class="btn btn-ghost btn-small" id="opengroup" target="_blank" rel="noopener noreferrer" hidden>Open group ↗</a>
+          </div>
+          <h3>Game events <span class="small muted">(newest first)</span></h3>
+          <div id="feed"><p class="muted small">Messages appear here when you open a round, at the last-call time, and when results are in.</p></div>
+          <h3>Send an instruction</h3>
+          <div class="row" id="presets"></div>
+          <textarea class="field" id="compose" maxlength="900" placeholder="Type an instruction, or pick a ready message above…" aria-label="Instruction text"></textarea>
+          <div class="row">
+            <a class="btn btn-teal btn-small" id="compose-share" target="_blank" rel="noopener noreferrer">Share in WhatsApp ↗</a>
+            <button class="btn btn-ghost btn-small" id="compose-copy" type="button">Copy</button>
+            <label class="small row">Auto-send to opted-in
+              <select id="compose-aud" class="field" aria-label="Audience for automatic sending">
+                <option value="everyone">everyone on the roster</option>
+                <option value="active">players still in</option>
+                <option value="registered">registered players</option>
+                <option value="unregistered">not yet registered</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost btn-small" id="compose-api" type="button">Send automatically</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-join">
+          <h2 id="h-join">Event setup</h2>
+          <label class="label" for="evtitle">Game title shown to players</label>
+          <div class="row"><input class="field grow" id="evtitle" maxlength="60" autocomplete="off"><button class="btn btn-ghost btn-small" id="savetitle" type="button">Save</button></div>
+          <label class="label" for="secs">Bidding window per round (seconds)</label>
+          <div class="row"><input class="field grow" id="secs" type="number" min="15" max="600" step="5"><button class="btn btn-ghost btn-small" id="savesecs" type="button">Save</button></div>
+          <h3>Join link &amp; QR</h3>
+          <p class="hint">Local addresses (192.168…, 10.…) only work on the same Wi-Fi as this laptop. For players elsewhere, paste a tunnel link (https://…) — see README “Remote players”.</p>
+          <div id="addr-list"></div>
+          <label class="label" for="joinurl">Join URL (QR code, messages, slips)</label>
+          <div class="row"><input class="field grow" id="joinurl" autocomplete="off"><button class="btn btn-ghost btn-small" id="savejoin" type="button">Save</button></div>
+          <div class="row">
+            <div class="qr" id="qr" aria-label="QR code for the join link"></div>
+            <div class="grow">
+              <p class="lot" id="joinurl-big"></p>
+              <a class="btn btn-ghost btn-small" href="/screen" target="_blank" rel="noopener">Open projector screen ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-reg">
+          <h2 id="h-reg">Registration</h2>
+          <div class="stat-grid">
+            <div class="stat gold"><span class="k">Registered</span><span class="v" id="reg-count">0</span></div>
+            <div class="stat"><span class="k">Roster</span><span class="v" id="roster-count">0</span></div>
+          </div>
+          <p id="reg-state" class="small"></p>
+          <div class="row">
+            <button class="btn btn-ghost btn-small" id="export" type="button">Export roster + PINs (CSV)</button>
+            <button class="btn btn-ghost btn-small" id="print" type="button">Print PIN slips</button>
+            <button class="btn btn-ghost btn-small" id="msg-load" type="button">Private PIN messages</button>
+          </div>
+          <p class="hint">PINs only ever go to their owner — printed slip or a one-to-one WhatsApp message. Never post PINs in a group.</p>
+          <div id="msg-list"></div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-roster" id="roster-card">
+        <h2 id="h-roster">Import roster (before the game starts)</h2>
+        <p class="hint">One line per person: <b>coupon, name, WhatsApp (+country code, optional), WhatsApp opt-in (yes/no, optional)</b>. Paste from Excel/Sheets or load a CSV. Coupons keep leading zeros. Names must be unique. Put “yes” in the 4th column only if that person agreed to receive game messages; players can also switch alerts on themselves after signing in.</p>
+        <fieldset class="card">
+          <legend class="label">Login method</legend>
+          <label class="row"><input type="radio" name="mode" value="pin" checked> <span><b>Coupon + private PIN (recommended)</b> — a random 6-digit PIN is generated for each person.</span></label>
+          <label class="row"><input type="radio" name="mode" value="coupon"> <span><b>Coupon only</b> — use ONLY if coupon numbers are secret and unpredictable.</span></label>
+        </fieldset>
+        <label class="label" for="roster-text">Roster</label>
+        <textarea class="field" id="roster-text" placeholder="coupon,name,whatsapp,whatsapp_optin&#10;00123,Ayesha Rahman,+8801712345678,yes&#10;00124,Tanvir Hasan,,"></textarea>
+        <div class="row">
+          <label class="btn btn-ghost btn-small" for="roster-file">Load CSV file…</label>
+          <input type="file" id="roster-file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="sr-only">
+          <button class="btn btn-primary" id="import" type="button">Import roster</button>
+        </div>
+        <div id="import-msg" role="status"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-api">
+        <details id="api-details">
+          <summary><h2 id="h-api" class="inline">Automatic WhatsApp sending (optional, official Cloud API)</h2></summary>
+          <p class="hint">Sends messages one-to-one from your WhatsApp Business number, only to players who opted in. Requires a Meta business account, a registered business phone number, an access token, the four approved message templates listed in the README, and internet on this laptop. Meta charges per message. Without this, use “Share in WhatsApp” above.</p>
+          <label class="switch-row"><input type="checkbox" id="api-enabled"> <b>Send automatically</b></label>
+          <div class="grid2">
+            <div>
+              <label class="label" for="api-phone">Phone number ID (from Meta → WhatsApp → API Setup)</label>
+              <input class="field" id="api-phone" autocomplete="off" inputmode="numeric">
+              <label class="label" for="api-token">Access token <span class="small muted" id="api-token-hint"></span></label>
+              <input class="field" id="api-token" type="password" autocomplete="off" placeholder="leave empty to keep the saved token">
+              <div class="row">
+                <span class="grow"><label class="label" for="api-ver">Graph API version</label><input class="field" id="api-ver" autocomplete="off"></span>
+                <span class="grow"><label class="label" for="api-lang">Template language</label><input class="field" id="api-lang" autocomplete="off"></span>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="t-roundOpen">Template: round open</label><input class="field" id="t-roundOpen" autocomplete="off">
+              <label class="label" for="t-lastCall">Template: last call</label><input class="field" id="t-lastCall" autocomplete="off">
+              <label class="label" for="t-result">Template: round result</label><input class="field" id="t-result" autocomplete="off">
+              <label class="label" for="t-announce">Template: announcement</label><input class="field" id="t-announce" autocomplete="off">
+            </div>
+          </div>
+          <fieldset class="card">
+            <legend class="label">Send automatically when…</legend>
+            <label class="switch-row"><input type="checkbox" id="a-roundOpen"> a round opens (players still in, with their own gold balance)</label>
+            <label class="switch-row"><input type="checkbox" id="a-lastCall"> last call — only to players who have <b>not</b> bid yet</label>
+            <label class="switch-row"><input type="checkbox" id="a-results"> results are in (each player’s own outcome and balance) / a round is void</label>
+            <label class="switch-row"><input type="checkbox" id="a-final"> the champion is decided</label>
+            <label class="label" for="lastcall">Last-call reminder, seconds before the deadline</label>
+            <input class="field" id="lastcall" type="number" min="5" max="120">
+          </fieldset>
+          <div class="row">
+            <button class="btn btn-primary" id="api-save" type="button">Save WhatsApp settings</button>
+            <input class="field grow" id="api-test-to" placeholder="+8801…  (send a test to this number)" autocomplete="off" aria-label="Test number">
+            <button class="btn btn-ghost btn-small" id="api-test" type="button">Send test</button>
+          </div>
+          <div id="api-msg" role="status"></div>
+        </details>
+      </section>
+
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-rec">
+          <h2 id="h-rec">Recovery (lost phone / cleared browser / locked out)</h2>
+          <p class="hint">Check the person's identity first. A new PIN is issued, their old session stops working, and they keep the same identity and progress.</p>
+          <label class="label" for="rec-coupon">Raffle coupon number</label>
+          <input class="field" id="rec-coupon" autocomplete="off">
+          <label class="row small"><input type="checkbox" id="rec-verified"> I have verified this person's identity</label>
+          <button class="btn btn-primary btn-block" id="rec-btn" type="button" disabled>Issue replacement PIN</button>
+          <div id="rec-out" role="status"></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-list">
+          <h2 id="h-list">Participants</h2>
+          <input class="field" id="filter" type="search" placeholder="Filter by name or coupon" aria-label="Filter participants">
+          <div class="picker"><table><thead><tr><th>Coupon</th><th>Name</th><th>Status</th></tr></thead><tbody id="ptable"></tbody></table></div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-danger">
+        <h2 id="h-danger">Danger zone</h2>
+        <p class="hint">Resolved results cannot be edited. Resets need two confirmations.</p>
+        <div class="row">
+          <button class="btn btn-ghost" id="reset-game" type="button">Reset the game (keep roster &amp; registrations)</button>
+          <button class="btn btn-danger" id="reset-all" type="button">Reset everything</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="slips" id="slips" aria-hidden="true"></div>
+  <script src="common.js"></script>
+  <script src="qr.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

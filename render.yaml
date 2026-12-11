@@ -1,0 +1,29 @@
+# Render Blueprint: one always-on Node process with a persistent disk.
+# The game keeps live state in memory and runs a 250 ms round timer, so it must be a single
+# instance (never scale it out) on a paid plan (free instances sleep and lose the disk).
+services:
+  - type: web
+    name: royal-auction
+    runtime: node
+    plan: starter
+    region: singapore
+    numInstances: 1
+    buildCommand: echo "no dependencies to install"
+    startCommand: node server.js
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ALLOW_REMOTE_HOST
+        value: "1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: MAX_PLAYERS
+        value: "100"
+      - key: HOST_KEY
+        generateValue: true
+    disk:
+      name: royal-auction-data
+      mountPath: /var/data
+      sizeGB: 1

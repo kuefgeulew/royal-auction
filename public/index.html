@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1330">
+  <meta name="referrer" content="no-referrer">
+  <title>The Royal Auction</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap" id="main">
+    <header class="app-header">
+      <h1 id="title">The Royal Auction</h1>
+      <p class="tagline">Bid wisely — the highest bids survive</p>
+    </header>
+    <p class="whoami" id="whoami"></p>
+    <p class="center"><span class="badge" id="badge" role="status">…</span></p>
+
+    <section id="login" class="card" hidden aria-labelledby="login-title">
+      <h2 id="login-title">Join the auction</h2>
+      <p class="muted">Enter your raffle coupon number<span id="pin-word"> and private PIN</span>.</p>
+      <form id="login-form" novalidate>
+        <label class="label" for="coupon">Raffle coupon number</label>
+        <input class="field big" id="coupon" name="coupon" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+        <p class="hint">Type every digit, including any zeros at the start.</p>
+        <div id="pin-block">
+          <label class="label" for="pin">Private PIN (6 digits)</label>
+          <input class="field big" id="pin" name="pin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" required>
+          <p class="hint">Your PIN came privately from the host. Never share it.</p>
+        </div>
+        <p class="error" id="login-error" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="login-btn">Enter the auction</button>
+      </form>
+      <p class="hint">Just watching? Scroll down — results are shown to everyone.</p>
+    </section>
+
+    <section id="game" class="g1">
+      <div id="status" aria-live="polite"></div>
+      <div id="form"></div>
+      <div id="alerts"></div>
+      <div id="results"></div>
+    </section>
+
+    <p class="conn" id="conn" aria-live="polite"></p>
+  </main>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

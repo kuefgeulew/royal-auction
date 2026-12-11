@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>The Royal Auction — Screen</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="screen">
+  <main class="wrap wide">
+    <header class="app-header">
+      <h1 id="title">The Royal Auction</h1>
+      <p class="tagline">Bid wisely — the highest bids survive</p>
+    </header>
+    <div class="grid2">
+      <section class="card">
+        <h2>Join the auction</h2>
+        <div class="row">
+          <div class="qr" id="qr"></div>
+          <div class="grow">
+            <p class="lot" id="url"></p>
+            <p>No app, no account. Sign in with your raffle coupon and private PIN.</p>
+            <p class="muted" id="reg"></p>
+          </div>
+        </div>
+      </section>
+      <section class="card" id="now"></section>
+    </div>
+    <section class="card" id="last"></section>
+    <p class="conn" id="conn"></p>
+  </main>
+  <script src="common.js"></script>
+  <script src="qr.js"></script>
+  <script src="screen.js"></script>
+</body>
+</html>

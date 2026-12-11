@@ -1,0 +1,17 @@
+{
+  "name": "royal-auction",
+  "version": "2.0.0",
+  "description": "The Royal Auction: local multiplayer blind-bidding party game for 3-100 phones, with WhatsApp notifications. Zero dependencies.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js --open",
+    "test": "node --test tests/engine.test.js tests/roster.test.js tests/server.test.js",
+    "test:browser": "node tests/browser-e2e.js",
+    "bots": "node tools/rehearsal-bots.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
