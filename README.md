@@ -376,3 +376,4 @@ Goal: host the game online so every player can join from anywhere during the liv
 - Added `CLAUDE.md` (architecture, env vars, safe change and deploy workflow, rollback, live-event rules), so the co-host's Claude Code has full context.
 - `HOST-GUIDE.md` now has a "Making code changes with Claude" section: clone, test, push, deploy via the Render deploy hook.
 - Access: GitHub collaborator invite, plus a Render deploy hook URL shared privately (no Render password sharing needed).
+- GitHub invite sent to `Mortoza-Morshed404` (write access). They accept it at https://github.com/kuefgeulew/royal-auction/invitations.
