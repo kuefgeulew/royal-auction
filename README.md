@@ -344,3 +344,15 @@ Goal: host the game online so every player can join from anywhere during the liv
   - Host dashboard: `/host` (unlock with `HOST_KEY` from Render → service → **Environment**)
   - Projector: `/screen`
 - Checks: `/`, `/host`, `/screen` and `/style.css` return 200 in under 0.5 s. `/api/state` works, and its join link is already the `onrender.com` address. Host API without the key: refused (403 bootstrap, 401 state), as intended.
+
+### Step 7: Full 70-player rehearsal on the live server (2026-12-12)
+- Practice roster of 70 bots imported on <https://royal-auction-v20x.onrender.com>, rounds set to 20 s, and every round driven through the host API from a remote laptop.
+- Result: a full game, 70 → 47 → 28 → 14 → 7 → 3 → 1, with a champion crowned. 167 bids accepted, **0 rejected, 0 errors**.
+- Speed from Bangladesh to Render Singapore, about 35 requests/s: **p50 ≈ 72 ms, p95 ≈ 90 ms, worst 466 ms**.
+- Afterwards: **Reset everything** (roster, players and game wiped), and round length set back to 60 s. The server is clean and ready for the real roster.
+
+### Before the event (checklist)
+1. **Rotate the host key.** It was shared in a chat during setup. Render → service → Environment → edit `HOST_KEY` to a new random value of 16+ characters → Save. The service restarts once with the new key. Do this **before** importing the real roster.
+2. Open `/host`, enter the new key, import the real roster, and hand out PINs.
+3. Put `/screen` on the projector.
+4. During the game: no deploys, no restarts, no Environment edits.
