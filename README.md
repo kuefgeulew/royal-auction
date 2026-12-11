@@ -337,3 +337,10 @@ Goal: host the game online so every player can join from anywhere during the liv
      `$env:BASE="https://<your-link>"; $env:HOST_KEY="<host key>"; node tools/rehearsal-bots.js --keep 3 --seconds 900`
   3. Join with 2–3 real phones, start the game, and play every round to the champion.
   4. Afterwards: dashboard → **Reset everything**, then import the real roster (new PINs are generated).
+
+### Step 6: Deployed on Render and checked the live site (2026-12-12)
+- Live at <https://royal-auction-v20x.onrender.com> (Starter plan, Singapore, 1 instance, disk attached, deploy of commit `9d66ddb`).
+  - Player page: `/`
+  - Host dashboard: `/host` (unlock with `HOST_KEY` from Render → service → **Environment**)
+  - Projector: `/screen`
+- Checks: `/`, `/host`, `/screen` and `/style.css` return 200 in under 0.5 s. `/api/state` works, and its join link is already the `onrender.com` address. Host API without the key: refused (403 bootstrap, 401 state), as intended.
