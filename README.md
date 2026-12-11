@@ -356,3 +356,7 @@ Goal: host the game online so every player can join from anywhere during the liv
 2. Open `/host`, enter the new key, import the real roster, and hand out PINs.
 3. Put `/screen` on the projector.
 4. During the game: no deploys, no restarts, no Environment edits.
+
+### Step 8: Host guide for the event-day host (2026-12-12)
+- Added `HOST-GUIDE.md`: a short step-by-step for the person running the event. The host key is not in the file; send it separately.
+- WhatsApp is optional: the game runs fully without it.
