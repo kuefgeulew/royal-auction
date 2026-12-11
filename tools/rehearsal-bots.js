@@ -7,6 +7,7 @@
  *   node tools/rehearsal-bots.js                 # registers every unregistered roster entry as a bot
  *   node tools/rehearsal-bots.js --keep 3        # leave 3 entries for real phones
  *   node tools/rehearsal-bots.js --seconds 120   # stop after 120 s (default 600)
+ *   BASE=https://your-app.onrender.com HOST_KEY=... node tools/rehearsal-bots.js   # remote server
  *
  * Bots poll every 2 s like real phones, and submit random valid bids
  * (about 90% of the time, after a random delay) whenever a round is open.
@@ -34,9 +35,13 @@ const rid = () => 'bot' + Math.random().toString(36).slice(2, 14);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 (async () => {
-  const boot = await call('/api/host/bootstrap');
-  if (boot.status !== 200) throw new Error('Run this on the host laptop while the server is running (could not get host key).');
-  const key = boot.body.key;
+  // Remote server (e.g. Render): pass BASE=https://... and HOST_KEY=... in the environment.
+  let key = process.env.HOST_KEY;
+  if (!key) {
+    const boot = await call('/api/host/bootstrap');
+    if (boot.status !== 200) throw new Error('Run this on the host laptop while the server is running, or set HOST_KEY for a remote server.');
+    key = boot.body.key;
+  }
   const msgs = (await call('/api/host/messages', { hostKey: key })).body.messages;
   const pinMode = msgs.some((m) => m.pin);
   const free = msgs.filter((m) => !m.registered).slice(KEEP);

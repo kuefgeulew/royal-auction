@@ -327,3 +327,13 @@ Goal: host the game online so every player can join from anywhere during the liv
 - **Never click "Deploy" or "Restart" while a game is running.** A restart voids the open round (state itself is saved on the disk). Auto-deploy is off on purpose.
 - Keep the service on a paid plan through the event. Free instances sleep after 15 minutes and lose their disk.
 - Run a rehearsal the night before (`npm run bots`, below).
+
+### Step 5: Rehearsal bots work against a remote server (2026-12-12)
+- `tools/rehearsal-bots.js` now accepts `HOST_KEY`, so it can drive the Render server from any computer.
+- Local smoke test in cloud mode (`HOST_KEY`, `ALLOW_REMOTE_HOST=1`, `PUBLIC_URL`, requests marked as forwarded like Render's proxy): roster import OK, 6 bots registered, join link = public URL.
+- **Rehearsal on Render (do it the night before, on a practice roster only):**
+  1. Dashboard → import a practice roster (for example 70 rows).
+  2. On your laptop, in PowerShell:
+     `$env:BASE="https://<your-link>"; $env:HOST_KEY="<host key>"; node tools/rehearsal-bots.js --keep 3 --seconds 900`
+  3. Join with 2–3 real phones, start the game, and play every round to the champion.
+  4. Afterwards: dashboard → **Reset everything**, then import the real roster (new PINs are generated).
