@@ -8,7 +8,7 @@
 
 **Easiest setup: open join (no roster, no PINs)**
 1. Open the host dashboard, paste the host key, and click **Unlock**.
-2. In **Import roster**, click **Use open join (no roster)** and confirm.
+2. In **Import roster**, paste the coupon numbers into **Allowed coupon numbers** (only these can join), then click **Use open join (no roster)** and confirm.
 3. Share the player link (or show `/screen` with its QR code). Each player enters their **coupon number + name** (both required) and is in.
 4. Each coupon and each name can join only once. If someone loses access: **Recovery** → their coupon → **Issue replacement PIN**, then they sign in again with the same coupon.
 5. Watch **Participants**, then click **Start game & open Round 1**. After Start, nobody new can join.

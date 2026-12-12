@@ -659,3 +659,16 @@ test('open join: coupon + name required, no roster, unique coupon and name, reco
     assert.equal((await t.host('/api/host/config', { authMode: 'pin' })).body.error, 'MODE_LOCKED');
   } finally { await t.close(); }
 });
+
+test('open join with allowed coupon list: only listed coupons can join', async () => {
+  const t = await boot();
+  try {
+    assert.equal((await t.host('/api/host/config', { allowedCoupons: '1016, 1163\n1245;1345', authMode: 'open' })).status, 200);
+    assert.deepEqual(t.app.state.config.allowedCoupons, ['1016', '1163', '1245', '1345']);
+    let r = await t.call('/api/register', { body: { coupon: '1016', name: 'Ayesha' } });
+    assert.equal(r.status, 200);
+    r = await t.call('/api/register', { body: { coupon: '9999', name: 'Intruder' } });
+    assert.equal(r.status, 401); assert.equal(r.body.error, 'INVALID_CREDENTIALS');
+    assert.equal((await t.host('/api/host/config', { allowedCoupons: '12 34, <x>' })).body.error, 'BAD_COUPONS');
+  } finally { await t.close(); }
+});

@@ -384,3 +384,4 @@ Goal: host the game online so every player can join from anywhere during the liv
 - Rehearsal bots support it: `node tools/rehearsal-bots.js --open 100`.
 - New test added: `npm test` 43/43 passing.
 - Local bot test: 100 bots joined themselves and played a full game, 100 → 67 → 40 → 20 → 10 → 4 → 1, champion crowned.
+- Optional allowed-coupon list for open join (`config.allowedCoupons`): only the listed coupons can join; others get "Coupon number not recognised". `npm test` 44/44.

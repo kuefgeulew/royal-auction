@@ -119,8 +119,11 @@
         <h2 id="h-roster">Import roster (before the game starts)</h2>
         <div class="row">
           <button class="btn btn-primary" id="open-join" type="button">Use open join (no roster)</button>
-          <span class="hint">Anyone with the link joins by typing their coupon number + name. No PINs, no list. Fastest setup, but anyone who has the link can join.</span>
+          <span class="hint">Players join by typing their coupon number + name. No PINs.</span>
         </div>
+        <label class="label" for="allowed">Allowed coupon numbers for open join (comma/space/line separated; empty = any coupon)</label>
+        <textarea class="field" id="allowed" placeholder="1016, 1163, 1245, ..."></textarea>
+        <p class="hint" id="allowed-info"></p>
         <p class="hint">One line per person: <b>coupon, name, WhatsApp (+country code, optional), WhatsApp opt-in (yes/no, optional)</b>. Paste from Excel/Sheets or load a CSV. Coupons keep leading zeros. Names must be unique. Put “yes” in the 4th column only if that person agreed to receive game messages; players can also switch alerts on themselves after signing in.</p>
         <fieldset class="card">
           <legend class="label">Login method</legend>

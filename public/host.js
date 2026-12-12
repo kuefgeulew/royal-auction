@@ -101,6 +101,7 @@
       ? '🔒 Registration is FROZEN (the game has started). Unregistered coupons cannot join; registered players can still be recovered.'
       : 'Registration is OPEN. It freezes automatically when you start the game. Login: ' + (c.authMode === 'pin' ? 'coupon + PIN' : c.authMode === 'open' ? 'OPEN JOIN (coupon + name, anyone with the link)' : 'coupon only') + '.';
     $('roster-card').hidden = S.registration.frozen;
+    $('allowed-info').textContent = c.authMode === 'open' ? 'Open join is ON · ' + (c.allowedCoupons.length ? c.allowedCoupons.length + ' allowed coupons' : 'any coupon allowed') : '';
     var radios = document.querySelectorAll('input[name="mode"]');
     for (var i = 0; i < radios.length; i++) if (!radios[i].dataset.touched) radios[i].checked = radios[i].value === c.authMode;
     var w = S.whatsapp;
@@ -266,8 +267,9 @@
     rd.readAsText(f);
   });
   $('open-join').addEventListener('click', function () {
-    if (!confirm('Switch to open join? Anyone with the link can join by typing their coupon number and name. Any imported roster is removed.')) return;
-    act(hapi('/api/host/config', { authMode: 'open' }), 'Open join is on: share the link');
+    var list = $('allowed').value.trim();
+    if (!confirm('Switch to open join? Players join with coupon number + name. ' + (list ? 'Only the listed coupons can join.' : 'ANY coupon number can join (no list given).') + ' Any imported roster is removed.')) return;
+    act(hapi('/api/host/config', { allowedCoupons: list, authMode: 'open' }), 'Open join is on: share the link');
   });
   $('import').addEventListener('click', function () {
     var mode = document.querySelector('input[name="mode"]:checked').value;
