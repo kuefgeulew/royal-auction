@@ -13,7 +13,7 @@
   <main class="wrap" id="main">
     <header class="app-header">
       <h1 id="title">The Royal Auction</h1>
-      <p class="tagline">Bid wisely — the highest bids survive</p>
+      <p class="tagline">Highest bids survive. Last one standing wins.</p>
     </header>
     <p class="whoami" id="whoami"></p>
     <p class="center"><span class="badge" id="badge" role="status">…</span></p>
@@ -24,7 +24,6 @@
       <form id="login-form" novalidate>
         <label class="label" for="coupon" id="coupon-label">Coupon number</label>
         <input class="field big" id="coupon" name="coupon" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
-        <p class="hint">Type every digit, including any zeros at the start.</p>
         <div id="name-block" hidden>
           <label class="label" for="pname">Your name</label>
           <input class="field big" id="pname" name="pname" autocomplete="name" autocapitalize="words" maxlength="40">
@@ -37,7 +36,6 @@
         <p class="error" id="login-error" role="alert"></p>
         <button class="btn btn-primary btn-block" type="submit" id="login-btn">Enter the auction</button>
       </form>
-      <p class="hint">Just watching? Scroll down — results are shown to everyone.</p>
     </section>
 
     <section id="game" class="g1">

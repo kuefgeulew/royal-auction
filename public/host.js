@@ -354,7 +354,7 @@
         h('td', {}, h('span', { class: 'pill ' + (p.registered ? 'yes' : '') }, p.registered ? 'registered' : 'not registered'),
           p.alerts ? h('span', { class: 'pill yes' }, ' 📲 alerts') : null,
           p.locked ? h('span', { class: 'pill warn' }, ' locked out') : null, p.recoveryPending ? h('span', { class: 'pill warn' }, ' recovery pending') : null,
-          !p.hasWhatsapp ? h('span', { class: 'small muted' }, ' no WhatsApp') : null)));
+          null)));
     });
   }
   $('filter').addEventListener('input', function () { if (S) renderTable(); });
