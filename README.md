@@ -385,3 +385,9 @@ Goal: host the game online so every player can join from anywhere during the liv
 - New test added: `npm test` 43/43 passing.
 - Local bot test: 100 bots joined themselves and played a full game, 100 → 67 → 40 → 20 → 10 → 4 → 1, champion crowned.
 - Optional allowed-coupon list for open join (`config.allowedCoupons`): only the listed coupons can join; others get "Coupon number not recognised". `npm test` 44/44.
+
+### Step 13: Open join live and loaded with the real coupons (2026-12-13)
+- Deployed commit `f88664f` on Render.
+- Live test: 100 bots joined with coupon + name and played a full game (100 → 67 → 40 → 20 → 10 → 4 → 1). **0 rejected bids**, worst response 700 ms. A coupon that isn't on the list was refused (401).
+- Afterwards: **Reset everything**, then open join turned on with the **70 real coupon numbers** as the allowed list, 60 s rounds. Bot coupons are now refused.
+- The live state is idle with 0 registered. The host only needs to share the link and click Start when everyone has joined.
