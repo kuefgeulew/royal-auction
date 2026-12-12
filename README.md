@@ -396,3 +396,4 @@ Goal: host the game online so every player can join from anywhere during the liv
 - Host dashboard: Game control, Participants and "Player stuck?" (recovery) are at the top. Everything else (setup, roster, WhatsApp, danger zone) is folded into one closed "⚙️ Setup & advanced" section. A projector link was added to Game control, and the WhatsApp nag banner was toned down.
 - Player page: the label is now "Coupon number". Projector screen: the sign-in text follows the login mode ("coupon number and your name" in open join).
 - Layout and text only, no game logic changed. `npm test` 44/44. Checked in a browser locally: no console errors.
+- Deployed `d871e34`. Live check: new host layout, trimmed player page and mode-aware projector text are served. Settings kept: open join, 70 allowed coupons, 60 s rounds, game idle, 0 registered.
