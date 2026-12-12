@@ -57,11 +57,16 @@ A blind-bidding party game for 3–100 players.
 
 ## Useful commands
 ```
-npm test                                   # 42 tests, ~20 s
+npm test                                   # 43 tests, ~20 s
 node server.js                             # local server on :8080
 curl -s https://royal-auction-v20x.onrender.com/api/state
 # host API (remote): add header  x-host-key: <HOST_KEY>
 ```
+
+## Login modes (`config.authMode`)
+- `pin`: imported roster, coupon + 6-digit PIN.
+- `coupon`: imported roster, coupon only.
+- `open`: no roster. Players self-register with coupon + name (both required, each unique). Set it with `POST /api/host/config {"authMode":"open"}` or the dashboard button. The mode is locked once anyone registers. Bots: `node tools/rehearsal-bots.js --open 100`.
 
 ## Roster rules
 - Re-import the **full** list before Start: it replaces the old one. Existing players keep their PINs.

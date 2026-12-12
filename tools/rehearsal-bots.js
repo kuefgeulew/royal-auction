@@ -7,6 +7,7 @@
  *   node tools/rehearsal-bots.js                 # registers every unregistered roster entry as a bot
  *   node tools/rehearsal-bots.js --keep 3        # leave 3 entries for real phones
  *   node tools/rehearsal-bots.js --seconds 120   # stop after 120 s (default 600)
+ *   node tools/rehearsal-bots.js --open 100      # open-join mode: 100 bots sign up with coupon + name
  *   BASE=https://your-app.onrender.com HOST_KEY=... node tools/rehearsal-bots.js   # remote server
  *
  * Bots poll every 2 s like real phones, and submit random valid bids
@@ -42,12 +43,18 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
     if (boot.status !== 200) throw new Error('Run this on the host laptop while the server is running, or set HOST_KEY for a remote server.');
     key = boot.body.key;
   }
-  const msgs = (await call('/api/host/messages', { hostKey: key })).body.messages;
-  const pinMode = msgs.some((m) => m.pin);
-  const free = msgs.filter((m) => !m.registered).slice(KEEP);
   const bots = [];
+  let free, pinMode = false;
+  if ((await call('/api/state')).body.authMode === 'open') {
+    // Open join: bots sign up themselves with coupon B0001.. and a name (--open N, default 70).
+    free = Array.from({ length: arg('open', 70) }, (_, i) => ({ coupon: 'B' + String(i + 1).padStart(4, '0'), name: 'Bot ' + (i + 1) }));
+  } else {
+    const msgs = (await call('/api/host/messages', { hostKey: key })).body.messages;
+    pinMode = msgs.some((m) => m.pin);
+    free = msgs.filter((m) => !m.registered).slice(KEEP);
+  }
   for (const m of free) {
-    const r = await call('/api/register', { body: { coupon: m.coupon, pin: pinMode ? m.pin : '' } });
+    const r = await call('/api/register', { body: { coupon: m.coupon, pin: pinMode ? m.pin : '', name: m.name } });
     if (r.status === 200) bots.push({ name: m.name, token: r.body.token, busy: false });
     else console.log(`  could not register ${m.coupon}: ${r.body && r.body.message}`);
   }

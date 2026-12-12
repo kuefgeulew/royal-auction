@@ -631,3 +631,31 @@ test('cloud env: fixed host key works remotely; public URL becomes the join link
   srv = await start(opts);
   try { assert.equal(srv.app.state.hostKey, hostKey); } finally { await srv.close(); }
 });
+
+test('open join: coupon + name required, no roster, unique coupon and name, recovery, frozen after start', async () => {
+  const t = await boot();
+  try {
+    assert.equal((await t.host('/api/host/config', { authMode: 'open' })).status, 200);
+    const people = [['101', 'Ayesha Rahman'], ['102', 'Tanvir Hasan'], ['103', 'Nusrat Jahan'], ['104', 'Rafiq Islam']];
+    const toks = [];
+    for (const [c, n] of people) { const r = await t.call('/api/register', { body: { coupon: c, name: n } }); assert.equal(r.status, 200); toks.push(r.body.token); }
+    let r = await t.call('/api/register', { body: { coupon: '105' } });
+    assert.equal(r.body.error, 'BAD_NAME');
+    r = await t.call('/api/register', { body: { coupon: '', name: 'No Coupon' } });
+    assert.equal(r.body.error, 'BAD_COUPON');
+    r = await t.call('/api/register', { body: { coupon: '101', name: 'Someone Else' } });
+    assert.equal(r.status, 409); assert.equal(r.body.error, 'COUPON_TAKEN');
+    r = await t.call('/api/register', { body: { coupon: '106', name: ' ayesha  rahman ' } });
+    assert.equal(r.body.error, 'NAME_TAKEN');
+    const me = await t.call('/api/state', { token: toks[0] });
+    assert.equal(me.body.me.name, 'Ayesha Rahman'); assert.equal(me.body.me.coupon, '101'); assert.equal(me.body.authMode, 'open');
+    assert.equal((await t.host('/api/host/recover', { coupon: '101' })).status, 200);
+    r = await t.call('/api/register', { body: { coupon: '101', name: 'Ayesha Rahman' } });
+    assert.equal(r.status, 200); assert.equal(r.body.recovered, true);
+    assert.equal((await t.host('/api/host/start', {})).status, 200);
+    assert.equal(t.app.state.registration.participants.length, 4);
+    r = await t.call('/api/register', { body: { coupon: '999', name: 'Late Comer' } });
+    assert.equal(r.body.error, 'REGISTRATION_FROZEN');
+    assert.equal((await t.host('/api/host/config', { authMode: 'pin' })).body.error, 'MODE_LOCKED');
+  } finally { await t.close(); }
+});

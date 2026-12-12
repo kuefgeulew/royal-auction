@@ -20,11 +20,15 @@
 
     <section id="login" class="card" hidden aria-labelledby="login-title">
       <h2 id="login-title">Join the auction</h2>
-      <p class="muted">Enter your raffle coupon number<span id="pin-word"> and private PIN</span>.</p>
+      <p class="muted" id="login-hint">Enter your raffle coupon number and private PIN.</p>
       <form id="login-form" novalidate>
-        <label class="label" for="coupon">Raffle coupon number</label>
+        <label class="label" for="coupon" id="coupon-label">Raffle coupon number</label>
         <input class="field big" id="coupon" name="coupon" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
         <p class="hint">Type every digit, including any zeros at the start.</p>
+        <div id="name-block" hidden>
+          <label class="label" for="pname">Your name</label>
+          <input class="field big" id="pname" name="pname" autocomplete="name" autocapitalize="words" maxlength="40">
+        </div>
         <div id="pin-block">
           <label class="label" for="pin">Private PIN (6 digits)</label>
           <input class="field big" id="pin" name="pin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" required>

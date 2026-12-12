@@ -377,3 +377,10 @@ Goal: host the game online so every player can join from anywhere during the liv
 - `HOST-GUIDE.md` now has a "Making code changes with Claude" section: clone, test, push, deploy via the Render deploy hook.
 - Access: GitHub collaborator invite, plus a Render deploy hook URL shared privately (no Render password sharing needed).
 - GitHub invite sent to `Mortoza-Morshed404` (write access). They accept it at https://github.com/kuefgeulew/royal-auction/invitations.
+
+### Step 12: Open join mode: share the link, everyone joins with coupon + name (2026-12-13)
+- New login mode `open`: no roster and no PINs. Players open the link and enter their **coupon number + name** (both required). Coupons and names must be unique. Registration closes at Start.
+- Dashboard: **Import roster → Use open join (no roster)**. Recovery works by coupon.
+- Rehearsal bots support it: `node tools/rehearsal-bots.js --open 100`.
+- New test added: `npm test` 43/43 passing.
+- Local bot test: 100 bots joined themselves and played a full game, 100 → 67 → 40 → 20 → 10 → 4 → 1, champion crowned.

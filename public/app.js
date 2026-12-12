@@ -46,11 +46,13 @@
   $('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var coupon = $('coupon').value.trim(), pin = $('pin').value.trim();
-    var pinMode = !S || S.authMode !== 'coupon';
+    var pinMode = !S || S.authMode === 'pin';
+    var pname = $('pname').value.trim();
     if (!coupon) return showLoginError('Enter your raffle coupon number.');
+    if (S && S.authMode === 'open' && pname.length < 2) return showLoginError('Enter your name.');
     if (pinMode && !/^\d{6}$/.test(pin)) return showLoginError('Your PIN is 6 digits.');
     $('login-btn').disabled = true; showLoginError('');
-    PA.api('/api/register', { body: { coupon: coupon, pin: pinMode ? pin : '' } }).then(function (r) {
+    PA.api('/api/register', { body: { coupon: coupon, pin: pinMode ? pin : '', name: pname } }).then(function (r) {
       token = r.token; PA.store.set(TOKEN_KEY, token);
       $('pin').value = '';
       PA.toast(r.recovered ? 'Welcome back! Your progress is safe.' : 'You are in!', 'good');
@@ -96,8 +98,10 @@
     document.title = S.title;
     $('title').textContent = S.title;
     $('login').hidden = !!me;
-    $('pin-block').hidden = S.authMode === 'coupon';
-    $('pin-word').hidden = S.authMode === 'coupon';
+    var open = S.authMode === 'open';
+    $('pin-block').hidden = S.authMode !== 'pin';
+    $('name-block').hidden = !open;
+    $('login-hint').textContent = open ? 'Enter your raffle coupon number and your name.' : S.authMode === 'pin' ? 'Enter your raffle coupon number and private PIN.' : 'Enter your raffle coupon number.';
     $('coupon').setAttribute('inputmode', S.couponsNumeric ? 'numeric' : 'text');
     $('whoami').textContent = me ? 'Signed in as ' + me.name + ' · coupon ' + me.coupon + ' · stay signed in on this phone'
       : (S.registration.frozen ? 'Registration is closed — you can watch the results.' : 'Not signed in — watching only.');

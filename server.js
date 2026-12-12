@@ -130,7 +130,7 @@ function createServer(app, { allowRemoteHost = false } = {}) {
       send(res, 200, view);
     },
     'POST /api/register': async (req, res, url, body) => {
-      const r = app.register(body.coupon, body.pin);
+      const r = app.register(body.coupon, body.pin, body.name);
       await app.commit();
       send(res, 200, { token: r.token, recovered: r.recovered });
     },
