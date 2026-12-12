@@ -12,12 +12,12 @@
   <main class="wrap wide">
     <header class="app-header">
       <h1 id="title">The Royal Auction — Host</h1>
-      <p class="tagline">Host dashboard (this laptop only)</p>
+      <p class="tagline">Host dashboard</p>
     </header>
 
     <section id="keybox" class="card" hidden>
       <h2>Host key needed</h2>
-      <p>Open this page on the host laptop itself (<b>http://localhost:8080/host</b>), or enter the host key printed in the server window.</p>
+      <p>Paste the host key and click <b>Unlock</b>.</p>
       <label class="label" for="hostkey">Host key</label>
       <input class="field" id="hostkey" autocomplete="off">
       <button class="btn btn-primary btn-block" id="keybtn" type="button">Unlock</button>
@@ -42,10 +42,92 @@
             <button class="btn btn-primary" id="g-open" type="button">Open next round</button>
             <button class="btn btn-ghost" id="g-void" type="button">Void round (technical failure)</button>
           </div>
-          <p class="hint">A round closes when everyone still in has bid or the timer ends. At least half of them (rounded up) must bid, otherwise the round is void and must be replayed — replays add time to the schedule.</p>
+          <p class="hint">A round ends when everyone has bid or the timer runs out. Then click <b>Open next round</b>.</p>
+          <p><a class="btn btn-ghost btn-small" href="/screen" target="_blank" rel="noopener">Open projector screen (QR + results) ↗</a></p>
           <div id="g-history"></div>
         </section>
+        <section class="card" aria-labelledby="h-list">
+          <h2 id="h-list">Participants</h2>
+          <input class="field" id="filter" type="search" placeholder="Filter by name or coupon" aria-label="Filter participants">
+          <div class="picker"><table><thead><tr><th>Coupon</th><th>Name</th><th>Status</th></tr></thead><tbody id="ptable"></tbody></table></div>
+        </section>
+      </div>
 
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-rec">
+          <h2 id="h-rec">Player stuck? (lost phone / can't sign in)</h2>
+          <p class="hint">Enter their coupon, tick the box, click the button. They then sign in again with the same coupon and keep their gold.</p>
+          <label class="label" for="rec-coupon">Coupon number</label>
+          <input class="field" id="rec-coupon" autocomplete="off">
+          <label class="row small"><input type="checkbox" id="rec-verified"> It's really them</label>
+          <button class="btn btn-primary btn-block" id="rec-btn" type="button" disabled>Let them sign in again</button>
+          <div id="rec-out" role="status"></div>
+        </section>
+      </div>
+
+      <details class="card" id="advanced">
+        <summary><h2 class="inline">⚙️ Setup &amp; advanced (not needed during the game)</h2></summary>
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-join">
+          <h2 id="h-join">Event setup</h2>
+          <label class="label" for="evtitle">Game title shown to players</label>
+          <div class="row"><input class="field grow" id="evtitle" maxlength="60" autocomplete="off"><button class="btn btn-ghost btn-small" id="savetitle" type="button">Save</button></div>
+          <label class="label" for="secs">Bidding window per round (seconds)</label>
+          <div class="row"><input class="field grow" id="secs" type="number" min="15" max="600" step="5"><button class="btn btn-ghost btn-small" id="savesecs" type="button">Save</button></div>
+          <h3>Join link &amp; QR</h3>
+          <p class="hint">Local addresses (192.168…, 10.…) only work on the same Wi-Fi as this laptop. For players elsewhere, paste a tunnel link (https://…) — see README “Remote players”.</p>
+          <div id="addr-list"></div>
+          <label class="label" for="joinurl">Join URL (QR code, messages, slips)</label>
+          <div class="row"><input class="field grow" id="joinurl" autocomplete="off"><button class="btn btn-ghost btn-small" id="savejoin" type="button">Save</button></div>
+          <div class="row">
+            <div class="qr" id="qr" aria-label="QR code for the join link"></div>
+            <div class="grow">
+              <p class="lot" id="joinurl-big"></p>
+              <a class="btn btn-ghost btn-small" href="/screen" target="_blank" rel="noopener">Open projector screen ↗</a>
+            </div>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="h-reg">
+          <h2 id="h-reg">Registration</h2>
+          <div class="stat-grid">
+            <div class="stat gold"><span class="k">Registered</span><span class="v" id="reg-count">0</span></div>
+            <div class="stat"><span class="k">Roster</span><span class="v" id="roster-count">0</span></div>
+          </div>
+          <p id="reg-state" class="small"></p>
+          <div class="row">
+            <button class="btn btn-ghost btn-small" id="export" type="button">Export roster + PINs (CSV)</button>
+            <button class="btn btn-ghost btn-small" id="print" type="button">Print PIN slips</button>
+            <button class="btn btn-ghost btn-small" id="msg-load" type="button">Private PIN messages</button>
+          </div>
+          <p class="hint">PINs only ever go to their owner — printed slip or a one-to-one WhatsApp message. Never post PINs in a group.</p>
+          <div id="msg-list"></div>
+        </section>
+      </div>
+      <section class="card" aria-labelledby="h-roster" id="roster-card">
+        <h2 id="h-roster">Import roster (before the game starts)</h2>
+        <div class="row">
+          <button class="btn btn-primary" id="open-join" type="button">Use open join (no roster)</button>
+          <span class="hint">Players join by typing their coupon number + name. No PINs.</span>
+        </div>
+        <label class="label" for="allowed">Allowed coupon numbers for open join (comma/space/line separated; empty = any coupon)</label>
+        <textarea class="field" id="allowed" placeholder="1016, 1163, 1245, ..."></textarea>
+        <p class="hint" id="allowed-info"></p>
+        <p class="hint">One line per person: <b>coupon, name, WhatsApp (+country code, optional), WhatsApp opt-in (yes/no, optional)</b>. Paste from Excel/Sheets or load a CSV. Coupons keep leading zeros. Names must be unique. Put “yes” in the 4th column only if that person agreed to receive game messages; players can also switch alerts on themselves after signing in.</p>
+        <fieldset class="card">
+          <legend class="label">Login method</legend>
+          <label class="row"><input type="radio" name="mode" value="pin" checked> <span><b>Coupon + private PIN (recommended)</b> — a random 6-digit PIN is generated for each person.</span></label>
+          <label class="row"><input type="radio" name="mode" value="coupon"> <span><b>Coupon only</b> — use ONLY if coupon numbers are secret and unpredictable.</span></label>
+        </fieldset>
+        <label class="label" for="roster-text">Roster</label>
+        <textarea class="field" id="roster-text" placeholder="coupon,name,whatsapp,whatsapp_optin&#10;00123,Ayesha Rahman,+8801712345678,yes&#10;00124,Tanvir Hasan,,"></textarea>
+        <div class="row">
+          <label class="btn btn-ghost btn-small" for="roster-file">Load CSV file…</label>
+          <input type="file" id="roster-file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="sr-only">
+          <button class="btn btn-primary" id="import" type="button">Import roster</button>
+        </div>
+        <div id="import-msg" role="status"></div>
+      </section>
+      <div class="grid2">
         <!-- NOTIFICATIONS -->
         <section class="card" aria-labelledby="h-wa">
           <h2 id="h-wa">📲 WhatsApp notifications</h2>
@@ -76,70 +158,6 @@
           </div>
         </section>
       </div>
-
-      <div class="grid2">
-        <section class="card" aria-labelledby="h-join">
-          <h2 id="h-join">Event setup</h2>
-          <label class="label" for="evtitle">Game title shown to players</label>
-          <div class="row"><input class="field grow" id="evtitle" maxlength="60" autocomplete="off"><button class="btn btn-ghost btn-small" id="savetitle" type="button">Save</button></div>
-          <label class="label" for="secs">Bidding window per round (seconds)</label>
-          <div class="row"><input class="field grow" id="secs" type="number" min="15" max="600" step="5"><button class="btn btn-ghost btn-small" id="savesecs" type="button">Save</button></div>
-          <h3>Join link &amp; QR</h3>
-          <p class="hint">Local addresses (192.168…, 10.…) only work on the same Wi-Fi as this laptop. For players elsewhere, paste a tunnel link (https://…) — see README “Remote players”.</p>
-          <div id="addr-list"></div>
-          <label class="label" for="joinurl">Join URL (QR code, messages, slips)</label>
-          <div class="row"><input class="field grow" id="joinurl" autocomplete="off"><button class="btn btn-ghost btn-small" id="savejoin" type="button">Save</button></div>
-          <div class="row">
-            <div class="qr" id="qr" aria-label="QR code for the join link"></div>
-            <div class="grow">
-              <p class="lot" id="joinurl-big"></p>
-              <a class="btn btn-ghost btn-small" href="/screen" target="_blank" rel="noopener">Open projector screen ↗</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="card" aria-labelledby="h-reg">
-          <h2 id="h-reg">Registration</h2>
-          <div class="stat-grid">
-            <div class="stat gold"><span class="k">Registered</span><span class="v" id="reg-count">0</span></div>
-            <div class="stat"><span class="k">Roster</span><span class="v" id="roster-count">0</span></div>
-          </div>
-          <p id="reg-state" class="small"></p>
-          <div class="row">
-            <button class="btn btn-ghost btn-small" id="export" type="button">Export roster + PINs (CSV)</button>
-            <button class="btn btn-ghost btn-small" id="print" type="button">Print PIN slips</button>
-            <button class="btn btn-ghost btn-small" id="msg-load" type="button">Private PIN messages</button>
-          </div>
-          <p class="hint">PINs only ever go to their owner — printed slip or a one-to-one WhatsApp message. Never post PINs in a group.</p>
-          <div id="msg-list"></div>
-        </section>
-      </div>
-
-      <section class="card" aria-labelledby="h-roster" id="roster-card">
-        <h2 id="h-roster">Import roster (before the game starts)</h2>
-        <div class="row">
-          <button class="btn btn-primary" id="open-join" type="button">Use open join (no roster)</button>
-          <span class="hint">Players join by typing their coupon number + name. No PINs.</span>
-        </div>
-        <label class="label" for="allowed">Allowed coupon numbers for open join (comma/space/line separated; empty = any coupon)</label>
-        <textarea class="field" id="allowed" placeholder="1016, 1163, 1245, ..."></textarea>
-        <p class="hint" id="allowed-info"></p>
-        <p class="hint">One line per person: <b>coupon, name, WhatsApp (+country code, optional), WhatsApp opt-in (yes/no, optional)</b>. Paste from Excel/Sheets or load a CSV. Coupons keep leading zeros. Names must be unique. Put “yes” in the 4th column only if that person agreed to receive game messages; players can also switch alerts on themselves after signing in.</p>
-        <fieldset class="card">
-          <legend class="label">Login method</legend>
-          <label class="row"><input type="radio" name="mode" value="pin" checked> <span><b>Coupon + private PIN (recommended)</b> — a random 6-digit PIN is generated for each person.</span></label>
-          <label class="row"><input type="radio" name="mode" value="coupon"> <span><b>Coupon only</b> — use ONLY if coupon numbers are secret and unpredictable.</span></label>
-        </fieldset>
-        <label class="label" for="roster-text">Roster</label>
-        <textarea class="field" id="roster-text" placeholder="coupon,name,whatsapp,whatsapp_optin&#10;00123,Ayesha Rahman,+8801712345678,yes&#10;00124,Tanvir Hasan,,"></textarea>
-        <div class="row">
-          <label class="btn btn-ghost btn-small" for="roster-file">Load CSV file…</label>
-          <input type="file" id="roster-file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="sr-only">
-          <button class="btn btn-primary" id="import" type="button">Import roster</button>
-        </div>
-        <div id="import-msg" role="status"></div>
-      </section>
-
       <section class="card" aria-labelledby="h-api">
         <details id="api-details">
           <summary><h2 id="h-api" class="inline">Automatic WhatsApp sending (optional, official Cloud API)</h2></summary>
@@ -180,25 +198,6 @@
           <div id="api-msg" role="status"></div>
         </details>
       </section>
-
-      <div class="grid2">
-        <section class="card" aria-labelledby="h-rec">
-          <h2 id="h-rec">Recovery (lost phone / cleared browser / locked out)</h2>
-          <p class="hint">Check the person's identity first. A new PIN is issued, their old session stops working, and they keep the same identity and progress.</p>
-          <label class="label" for="rec-coupon">Raffle coupon number</label>
-          <input class="field" id="rec-coupon" autocomplete="off">
-          <label class="row small"><input type="checkbox" id="rec-verified"> I have verified this person's identity</label>
-          <button class="btn btn-primary btn-block" id="rec-btn" type="button" disabled>Issue replacement PIN</button>
-          <div id="rec-out" role="status"></div>
-        </section>
-
-        <section class="card" aria-labelledby="h-list">
-          <h2 id="h-list">Participants</h2>
-          <input class="field" id="filter" type="search" placeholder="Filter by name or coupon" aria-label="Filter participants">
-          <div class="picker"><table><thead><tr><th>Coupon</th><th>Name</th><th>Status</th></tr></thead><tbody id="ptable"></tbody></table></div>
-        </section>
-      </div>
-
       <section class="card" aria-labelledby="h-danger">
         <h2 id="h-danger">Danger zone</h2>
         <p class="hint">Resolved results cannot be edited. Resets need two confirmations.</p>
@@ -207,6 +206,13 @@
           <button class="btn btn-danger" id="reset-all" type="button">Reset everything</button>
         </div>
       </section>
+      </details>
+
+
+
+
+
+
     </div>
   </main>
   <div class="slips" id="slips" aria-hidden="true"></div>

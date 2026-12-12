@@ -191,7 +191,7 @@
     Object.keys(feedEls).forEach(function (id) { if (!seen[id]) { feedEls[id].remove(); delete feedEls[id]; } });
     var pending = S.notices.filter(function (n) { return !n.handled; }).length;
     var al = PA.clear($('notice-alert'));
-    if (pending) al.appendChild(h('div', { class: 'banner warn', role: 'status' }, '🔔 ' + pending + ' WhatsApp message' + (pending > 1 ? 's' : '') + ' ready to send — see “WhatsApp notifications”.'));
+    if (pending) al.appendChild(h('p', { class: 'small muted', role: 'status' }, 'Optional: ' + pending + ' WhatsApp message' + (pending > 1 ? 's' : '') + ' ready to share (in ⚙️ Setup & advanced).'));
     document.title = (pending ? '(' + pending + ') ' : '') + 'Host — ' + S.title;
     var pr = PA.clear($('presets'));
     S.presets.forEach(function (p) {
@@ -335,7 +335,7 @@
     var out = PA.clear($('rec-out'));
     act(hapi('/api/host/recover', { coupon: $('rec-coupon').value.trim() })).then(function (r) {
       out.appendChild(h('div', { class: 'banner good' }, (r.wasRegistered ? 'Recovery ready for ' : 'New PIN for ') + r.name + ' (coupon ' + r.coupon + ')', h('br'),
-        r.pin ? h('span', { class: 'lot' }, 'New PIN: ' + r.pin) : 'Coupon-only mode: they can sign in again with their coupon.', h('br'),
+        r.pin ? h('span', { class: 'lot' }, 'New PIN: ' + r.pin) : 'They can sign in again now with the same coupon.', h('br'),
         h('span', { class: 'small' }, 'Their old session has stopped working. Tell them privately; they keep the same identity and progress.')));
       if (r.whatsapp && r.pin) {
         var text = 'Hi ' + r.name + ', your NEW private PIN for ' + S.title + ' is ' + r.pin + ' (coupon ' + r.coupon + '). Open ' + (S.config.joinUrl || 'the game link') + ' and sign in again. Do not share this.';

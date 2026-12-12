@@ -391,3 +391,8 @@ Goal: host the game online so every player can join from anywhere during the liv
 - Live test: 100 bots joined with coupon + name and played a full game (100 → 67 → 40 → 20 → 10 → 4 → 1). **0 rejected bids**, worst response 700 ms. A coupon that isn't on the list was refused (401).
 - Afterwards: **Reset everything**, then open join turned on with the **70 real coupon numbers** as the allowed list, 60 s rounds. Bot coupons are now refused.
 - The live state is idle with 0 registered. The host only needs to share the link and click Start when everyone has joined.
+
+### Step 14: Simpler dashboards (2026-12-13)
+- Host dashboard: Game control, Participants and "Player stuck?" (recovery) are at the top. Everything else (setup, roster, WhatsApp, danger zone) is folded into one closed "⚙️ Setup & advanced" section. A projector link was added to Game control, and the WhatsApp nag banner was toned down.
+- Player page: the label is now "Coupon number". Projector screen: the sign-in text follows the login mode ("coupon number and your name" in open join).
+- Layout and text only, no game logic changed. `npm test` 44/44. Checked in a browser locally: no console errors.

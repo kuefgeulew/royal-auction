@@ -32,6 +32,7 @@
       if (lastUrl) q.appendChild(document.importNode(new DOMParser().parseFromString(QR.toSvg(lastUrl, 2), 'image/svg+xml').documentElement, true));
       $('url').textContent = lastUrl || '';
     }
+    $('howto').textContent = 'No app, no account. Sign in with your coupon number' + (S.authMode === 'open' ? ' and your name.' : S.authMode === 'pin' ? ' and private PIN.' : '.');
     $('reg').textContent = S.registration.registered + ' of ' + S.registration.roster + ' registered' + (S.registration.frozen ? ' · registration closed' : '');
     var now = PA.clear($('now'));
     now.appendChild(h('h2', {}, 'Now'));
